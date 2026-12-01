@@ -2,7 +2,7 @@
  *  CONFIG
  *********************/
 var vdevName = "SmartSocketControl2";
-var mqttDeviceTopic = "zigbee2mqtt/0x0c4314fffe52ac2d";
+var mqttDeviceTopic = "zigbee2mqtt/Living Room Loggia Accent Light";
 var mqttSetTopic = mqttDeviceTopic + "/set";
 var mqttStateOn = "ON";
 var mqttStateOff = "OFF";

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "widget24",
+    "name": "Лоджия гостиной · Свет для растений",
+    "description": "Свет для растений на лоджии гостиной",
+    "compact": false,
+    "cells": [
+      {
+        "id": "SmartSocketControl/socket_state",
+        "extra": {},
+        "type": "switch",
+        "name": "Свет для растений · состояние"
+      },
+      {
+        "id": "SmartSocketControl/power_value",
+        "extra": {},
+        "type": "value",
+        "name": "Мощность, Вт"
+      },
+      {
+        "id": "SmartSocketControl/voltage_value",
+        "extra": {},
+        "type": "value",
+        "name": "Напряжение, В"
+      },
+      {
+        "id": "SmartSocketControl/energy_value",
+        "extra": {},
+        "type": "value",
+        "name": "Потреблённая энергия, кВт·ч"
+      },
+      {
+        "id": "SmartSocketControl/socket_cmd",
+        "extra": {},
+        "type": "switch",
+        "name": "Свет для растений · управление"
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_enabled_cmd",
+        "name": "Работать по расписанию",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_on_time_cmd",
+        "name": "Включать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_off_time_cmd",
+        "name": "Выключать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_next_event_state",
+        "name": "Ближайшее событие",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_error_state",
+        "name": "Ошибка расписания",
+        "type": "text",
+        "extra": {}
+      }
+    ]
+  },
+  {
+    "id": "widget28",
+    "name": "Лоджия гостиной · Подсветка лоджии",
+    "description": "Подсветка лоджии на лоджии гостиной",
+    "compact": false,
+    "cells": [
+      {
+        "id": "SmartSocketControl2/socket_state",
+        "extra": {},
+        "type": "switch",
+        "name": "Подсветка лоджии · состояние"
+      },
+      {
+        "id": "SmartSocketControl2/power_value",
+        "extra": {},
+        "type": "value",
+        "name": "Мощность, Вт"
+      },
+      {
+        "id": "SmartSocketControl2/voltage_value",
+        "extra": {},
+        "type": "value",
+        "name": "Напряжение, В"
+      },
+      {
+        "id": "SmartSocketControl2/energy_value",
+        "extra": {},
+        "type": "value",
+        "name": "Потреблённая энергия, кВт·ч"
+      },
+      {
+        "id": "SmartSocketControl2/socket_cmd",
+        "extra": {},
+        "type": "switch",
+        "name": "Подсветка лоджии · управление"
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_enabled_cmd",
+        "name": "Работать по расписанию",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_on_time_cmd",
+        "name": "Включать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_off_time_cmd",
+        "name": "Выключать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_next_event_state",
+        "name": "Ближайшее событие",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_error_state",
+        "name": "Ошибка расписания",
+        "type": "text",
+        "extra": {}
+      }
+    ]
+  },
+  {
+    "id": "widget_loggia_living_room",
+    "name": "Лоджия гостиной",
+    "description": "Свет для растений и подсветка лоджии",
+    "compact": false,
+    "cells": [
+      {
+        "id": "SmartSocketControl/socket_cmd",
+        "name": "Свет для растений",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SmartSocketControl/socket_state",
+        "name": "Свет для растений · состояние",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SmartSocketControl/power_value",
+        "name": "Свет для растений · мощность, Вт",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "SmartSocketControl2/socket_cmd",
+        "name": "Подсветка лоджии",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SmartSocketControl2/socket_state",
+        "name": "Подсветка лоджии · состояние",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SmartSocketControl2/power_value",
+        "name": "Подсветка лоджии · мощность, Вт",
+        "type": "value",
+        "extra": {}
+      }
+    ]
+  }
+]

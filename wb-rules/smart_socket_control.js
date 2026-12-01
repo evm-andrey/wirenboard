@@ -1,31 +1,9 @@
-/*********************
- *  SCHEDULE *
- *********************/
-// Turn OFF every day at 20:00
-defineRule({
-  when: cron("0 0 20 * *"),
-  then: function () {
-    // Change only the COMMAND switch; actual state will be updated from MQTT
-    requestSocketState(false);
-    log("Schedule: command sent to turn socket OFF at 20:00");
-  }
-});
-
-// Turn ON every day at 05:00
-defineRule({
-  when: cron("0 0 5 * *"),
-  then: function () {
-    // Change only the COMMAND switch; actual state will be updated from MQTT
-    requestSocketState(true);
-    log("Schedule: command sent to turn socket ON at 05:00");
-  }
-});
-
+// Editable daily scheduling is handled by socket_schedules.js.
 /*********************
  *  CONFIG
  *********************/
 // Base Zigbee2MQTT topics for the specific device
-var mqttDeviceTopic = "zigbee2mqtt/0x70b3d52b6011db96";
+var mqttDeviceTopic = "zigbee2mqtt/Living Room Loggia Plant Light";
 var mqttSetTopic    = mqttDeviceTopic + "/set";
 
 /*********************
@@ -82,6 +60,14 @@ var lastSocketCommandAt = 0;
 function requestSocketState(newValue) {
   if (typeof newValue !== "boolean") { log("Socket rejected invalid command"); return; }
   if (dev["SmartSocketControl/socket_cmd"] !== newValue) { dev["SmartSocketControl/socket_cmd"] = newValue; }
+  sendSocketState(newValue);
+}
+
+// A change callback must never write its event value back into the command cell:
+// queued opposite events can otherwise keep rewriting each other indefinitely.
+function sendSocketState(newValue) {
+  if (typeof newValue !== "boolean") { log("Socket rejected invalid command"); return; }
+  if (dev["SmartSocketControl/socket_cmd"] !== newValue) { return; }
   var actual = dev["SmartSocketControl/socket_state"];
   if (typeof actual !== "boolean") { log("Socket command skipped: unknown actual state"); return; }
   if (actual === newValue) { return; }
@@ -93,11 +79,11 @@ function requestSocketState(newValue) {
 }
 defineRule("smart_socket_command", {
   whenChanged: "SmartSocketControl/socket_cmd",
-  then: requestSocketState
+  then: sendSocketState
 });
 trackMqtt("/devices/SmartSocketControl/controls/socket_cmd/on", function (message) {
   if (message.retained) { return; }
-  if (message.value === "1" || message.value === "0") { requestSocketState(message.value === "1"); }
+  if (message.value === "1" || message.value === "0") { sendSocketState(message.value === "1"); }
 });
 
 /*********************

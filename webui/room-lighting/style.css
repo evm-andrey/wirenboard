@@ -16,7 +16,8 @@
 .room-light-dashboard .card-body > .deviceCell:first-child .deviceCell-text { display: inline-block; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; background: #edf7f1; color: #267044; }
 .room-light-dashboard .card[data-light-status="on"] .deviceCell-text, .room-light-dashboard .card[data-light-status="unknown"] .deviceCell-text { background: #fff5df; color: #976414; }
 .room-light-dashboard .card[data-light-status="on"] { border-top: 3px solid #f1c269; }
-.room-light-dashboard .button { border-radius: 10px; min-height: 42px; font-size: 13px; font-weight: 600; }
+/* Keep the global accessibility skip link at its native hidden size. */
+.room-light-dashboard .page .button { border-radius: 10px; min-height: 42px; font-size: 13px; font-weight: 600; }
 .room-light-dashboard .card:not(#widget_light_overview) .card-body > .deviceCell:last-child { margin-top: 10px; }
 .room-light-dashboard .card:not(#widget_light_overview) .card-body > .deviceCell:last-child .button { width: 100%; background: #eef3f9; border-color: #e2eaf4; color: #435a78; }
 .room-light-dashboard .card:not(#widget_light_overview) .card-body > .deviceCell:last-child .button:hover { background: #e3ecf8; }
@@ -75,3 +76,45 @@
 .room-light-dashboard #widget_light_overview .deviceCell:first-child { flex: 1 1 240px; width: auto; }
 .room-light-dashboard #widget_light_overview .deviceCell:last-child { flex: 0 0 auto; width: auto; }
 @media (max-width: 700px) { .room-light-dashboard #widget_light_overview .deviceCell:last-child { width: 100%; } }
+
+/* Separate loggia controls beside the living room; existing master scope stays intact. */
+.room-light-dashboard #widget_loggia_living_room { order: 4; }
+
+.room-light-dashboard #widget_loggia_living_room .deviceCell:first-child .deviceCell-name { display: block; }
+.room-light-dashboard #widget_loggia_living_room .card-title::before,
+.room-light-dashboard #widget_loggia_accent_schedule .card-title::before { mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018h6M10%2021h4M8%2014a6%206%200%201%201%208%200c-1%201-1%202-1%202H9s0-1-1-2Z%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* Window plant-light card: keep the native switch label visible. */
+.room-light-dashboard #widget_window_plant_light { order: 4; }
+.room-light-dashboard #widget_window_plant_light .card-body > .deviceCell:first-child .deviceCell-name { display: block; }
+.room-light-dashboard #widget_window_plant_light .card-title::before,
+.room-light-dashboard #widget_loggia_plant_schedule .card-title::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V12M12 15C4 15 3 10 3 5c6 0 9 3 9 8M12 11c0-5 3-8 9-8 0 6-3 9-9 9'/%3E%3C/svg%3E"); }
+
+/* Schedule controls use native inputs and keep their row labels visible. */
+.room-light-dashboard #widget_loggia_plant_schedule,
+.room-light-dashboard #widget_loggia_accent_schedule { order: 4; }
+.room-light-dashboard #widget_loggia_plant_schedule .card-body > .deviceCell:first-child .deviceCell-name,
+.room-light-dashboard #widget_loggia_accent_schedule .card-body > .deviceCell:first-child .deviceCell-name { display: block; }
+.room-light-dashboard .card input[type="text"] { max-width: 110px; text-align: center; }
+
+.room-light-dashboard :is(#widget_window_plant_light, #widget_loggia_plant_schedule, #widget_loggia_accent_schedule) .deviceCell:nth-child(7) { flex-wrap: wrap; gap: 4px; }
+.room-light-dashboard :is(#widget_window_plant_light, #widget_loggia_plant_schedule, #widget_loggia_accent_schedule) .deviceCell:nth-child(7) .deviceCell-name { flex-basis: 100%; white-space: normal; }
+.room-light-dashboard :is(#widget_window_plant_light, #widget_loggia_plant_schedule, #widget_loggia_accent_schedule) .deviceCell:nth-child(7) .deviceCell-text { white-space: normal; text-align: left; }
+
+/* Time selection dialog; selectors do not affect the sidebar or other panels. */
+.room-light-dashboard .wb-schedule-time-input { cursor: pointer; caret-color: transparent; background: #f3f7fc; border-color: #b8cbe0; font-weight: 600; }
+body.wb-time-picker-open { overflow: hidden; }
+.wb-time-picker { box-sizing: border-box; width: min(360px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; border: 1px solid #dce5ef; border-radius: 20px; background: #fff; color: #223149; box-shadow: 0 24px 80px #10243e55; }
+.wb-time-picker::backdrop { background: #10243e88; }
+.wb-time-picker h2 { margin: 0 0 8px; font-size: 23px; line-height: 1.3; }
+.wb-time-picker-description { margin: 0 0 24px; color: #64748b; font-size: 14px; line-height: 1.5; }
+.wb-time-picker-row { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.wb-time-picker-field { display: flex; flex: 1 1 0; flex-direction: column; gap: 9px; font-size: 14px; color: #475569; }
+.wb-time-picker-field select { box-sizing: border-box; width: 100%; min-height: 64px; padding: 8px 12px; font-size: 28px; font-weight: 600; border: 1px solid #b8cbe0; border-radius: 12px; color: #223149; background: #f3f7fc; }
+.wb-time-picker-colon { padding-bottom: 13px; font-size: 28px; }
+.wb-time-picker-error { margin: 14px 0 0; font-size: 13px; color: #b42318; }
+.wb-time-picker-error:empty { display: none; }
+.wb-time-picker-actions { display: flex; gap: 12px; margin-top: 26px; }
+.wb-time-picker-actions button { flex: 1; min-height: 46px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 11px; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-time-picker-cancel { color: #475569; background: #f1f5f9; }
+.wb-time-picker-actions .wb-time-picker-save { color: #fff; background: #357db7; border-color: #357db7; }

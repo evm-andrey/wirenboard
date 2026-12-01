@@ -1,0 +1,170 @@
+[
+  {
+    "id": "widget_loggia_plant_schedule",
+    "name": "Лоджия · Растения",
+    "description": "Ежедневное расписание; время по Москве",
+    "compact": false,
+    "cells": [
+      {
+        "id": "Living_Room_Loggia_Plant_Light/state",
+        "name": "Розетка",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Loggia_Plant_Light/power",
+        "name": "Мощность, Вт",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Loggia_Plant_Light/energy",
+        "name": "Энергия, кВт·ч",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_enabled_cmd",
+        "name": "Работать по расписанию",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_on_time_cmd",
+        "name": "Включать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_off_time_cmd",
+        "name": "Выключать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_next_event_state",
+        "name": "Ближайшее событие",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_plant_error_state",
+        "name": "Ошибка расписания",
+        "type": "text",
+        "extra": {}
+      }
+    ]
+  },
+  {
+    "id": "widget_window_plant_light",
+    "name": "Гостиная · Растения у окна",
+    "description": "Ежедневное расписание; время по Москве",
+    "compact": false,
+    "cells": [
+      {
+        "id": "Living_Room_Window_Plant_Light/state",
+        "name": "Розетка",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Window_Plant_Light/power",
+        "name": "Мощность, Вт",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Window_Plant_Light/energy",
+        "name": "Энергия, кВт·ч",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/window_plant_enabled_cmd",
+        "name": "Работать по расписанию",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/window_plant_on_time_cmd",
+        "name": "Включать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/window_plant_off_time_cmd",
+        "name": "Выключать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/window_plant_next_event_state",
+        "name": "Ближайшее событие",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/window_plant_error_state",
+        "name": "Ошибка расписания",
+        "type": "text",
+        "extra": {}
+      }
+    ]
+  },
+  {
+    "id": "widget_loggia_accent_schedule",
+    "name": "Лоджия · Подсветка",
+    "description": "Ежедневное расписание; время по Москве",
+    "compact": false,
+    "cells": [
+      {
+        "id": "Living_Room_Loggia_Accent_Light/state",
+        "name": "Розетка",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Loggia_Accent_Light/power",
+        "name": "Мощность, Вт",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "Living_Room_Loggia_Accent_Light/energy",
+        "name": "Энергия, кВт·ч",
+        "type": "value",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_enabled_cmd",
+        "name": "Работать по расписанию",
+        "type": "switch",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_on_time_cmd",
+        "name": "Включать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_off_time_cmd",
+        "name": "Выключать в (МСК, ЧЧ:ММ)",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_next_event_state",
+        "name": "Ближайшее событие",
+        "type": "text",
+        "extra": {}
+      },
+      {
+        "id": "SocketSchedules/loggia_accent_error_state",
+        "name": "Ошибка расписания",
+        "type": "text",
+        "extra": {}
+      }
+    ]
+  }
+]
